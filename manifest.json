@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "MailGuard Ultimate",
+  "version": "3.0",
+  "description": "Profesyonel e-posta güvenliği ve yönetim aracı.",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "permissions": ["sidePanel", "scripting", "activeTab", "tabs"],
+  "host_permissions": ["https://mail.google.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "MailGuard'ı Aç",
+    "default_icon": {
+        "128": "icon128.png"
+    }
+  }
+}

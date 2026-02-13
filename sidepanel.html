@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailGuard Ultimate</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="brand">
+            <img src="icon128.png" alt="MailGuard Logo" class="brand-logo">
+            MailGuard
+        </div>
+        <div class="header-actions">
+            <button id="deleteAllBtn" title="Listedeki her şeyi sil">🗑️ Tümü</button>
+            <button id="scanBtn">🛡️ Analiz</button>
+        </div>
+    </header>
+
+    <div id="bulk-bar" style="display: none;">
+        <div class="risk-alert">
+            <span class="warning-icon">⚠️</span>
+            <span id="risk-text">Tespit Edildi</span>
+        </div>
+        <button id="bulkDeleteBtn">RİSKLİLERİ SİL</button>
+    </div>
+
+    <section class="stats">
+        <div class="stat-card total">
+            <span class="stat-val" id="totalCount">0</span>
+            <span class="stat-lbl">Güvenli</span>
+        </div>
+        <div class="stat-card risk">
+            <span class="stat-val" id="riskCount">0</span>
+            <span class="stat-lbl">Riskli</span>
+        </div>
+    </section>
+
+    <nav class="tabs">
+        <button class="tab-btn active" id="tabAll">Gelen Kutusu</button>
+        <button class="tab-btn" id="tabRisk">Riskli Olanlar</button>
+    </nav>
+
+    <main class="feed" id="emailFeed">
+        <div class="empty-state">Başlamak için 'Analiz' butonuna basın.</div>
+    </main>
+
+    <div id="customModal" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <div class="modal-icon">⚠️</div>
+            <h3 id="modalTitle" class="modal-title">Emin misiniz?</h3>
+            <p id="modalDesc" class="modal-desc">Bu işlem geri alınamaz.</p>
+            <div class="modal-actions">
+                <button id="modalCancelBtn" class="btn-cancel">İptal</button>
+                <button id="modalConfirmBtn" class="btn-confirm">Evet, Sil</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="sidepanel.js"></script>
+</body>
+</html>
