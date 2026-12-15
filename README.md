@@ -1,6 +1,7 @@
 TR
 
-🛡️ MailGuard 
+🛡️ MailGuard
+
 MailGuard , Gmail deneyiminizi daha güvenli, düzenli ve hızlı hale getirmek için geliştirilmiş profesyonel bir tarayıcı uzantısıdır. Yapay zeka tabanlı risk analizi, toplu temizlik özellikleri ve modern kullanıcı arayüzü ile e-posta yönetiminizi bir üst seviyeye taşır.
 
 Temel Özellikler
@@ -64,7 +65,8 @@ Bu uygulama yerel olarak çalışır ve verilerinizi hiçbir uzak sunucuya aktar
 ENG
 
 🛡️ MailGuard 
-MailGuard Ultimate is a professional browser extension designed to make your Gmail experience more secure, organized, and efficient. It elevates your email management with AI-powered risk analysis, bulk cleaning features, and a modern user interface.
+
+MailGuard is a professional browser extension designed to make your Gmail experience more secure, organized, and efficient. It elevates your email management with AI-powered risk analysis, bulk cleaning features, and a modern user interface.
 
 ✨ Key Features
 🔍 Intelligent Risk Analysis
