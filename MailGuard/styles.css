@@ -1,0 +1,184 @@
+/* MailGuard: sakin, güven veren bir güvenlik paneli. Vurgu yalnızca riskli mailler ve eylemler için kullanılır. */
+
+:root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --ink: #16202c;
+    --muted: #5e6b7d;
+    --line: #e2e6ec;
+    --primary: #1f5fd1;
+    --primary-ink: #ffffff;
+    --risk: #b42318;
+    --danger-bg: #b42318;
+    --danger-ink: #ffffff;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --r: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #111418;
+        --surface: #1a1f26;
+        --ink: #e8ecf1;
+        --muted: #97a3b3;
+        --line: #2a313b;
+        --primary: #5b8def;
+        --primary-ink: #0b1220;
+        --risk: #ff8a7a;
+        --danger-bg: #c2412f;
+        --danger-ink: #ffffff;
+    }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    font: 13px/1.5 var(--font);
+    color: var(--ink);
+    background: var(--bg);
+    padding-bottom: 72px;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.55; cursor: default; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Üst çubuk */
+.topbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+.brand-logo { width: 20px; height: 20px; }
+
+/* Butonlar */
+.btn {
+    border: 1px solid transparent; border-radius: var(--r);
+    padding: 7px 12px; font-size: 12px; font-weight: 600;
+}
+.btn-primary { background: var(--primary); color: var(--primary-ink); }
+.btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-ghost { background: transparent; border-color: var(--line); }
+.btn-danger { background: var(--danger-bg); color: var(--danger-ink); }
+.btn-danger:hover:not(:disabled) { filter: brightness(1.08); }
+
+/* Özet */
+.summary {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+    padding: 18px 16px 14px;
+}
+.summary h1 { margin: 0 0 2px; font-size: 17px; font-weight: 700; }
+.summary p { margin: 0; color: var(--muted); }
+.counts { display: flex; gap: 18px; margin: 0; text-align: right; }
+.counts dt { font-size: 11px; color: var(--muted); }
+.counts dd { margin: 0; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.counts .is-risk dd { color: var(--risk); }
+
+/* Arama ve filtre */
+.toolbar { display: flex; gap: 8px; padding: 0 16px 10px; }
+.segmented {
+    display: flex; flex-shrink: 0;
+    border: 1px solid var(--line); border-radius: var(--r);
+    overflow: hidden; background: var(--surface);
+}
+.seg { border: 0; background: transparent; padding: 6px 10px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.seg + .seg { border-left: 1px solid var(--line); }
+.seg.active { background: var(--ink); color: var(--surface); }
+#searchInput {
+    flex: 1; min-width: 0;
+    padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r);
+    background: var(--surface);
+}
+
+/* Seçim satırı */
+.select-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 16px 8px; font-size: 12px; color: var(--muted);
+}
+.check-all { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.link-btn {
+    border: 0; background: none; padding: 0;
+    font-size: 12px; font-weight: 600; color: var(--primary);
+}
+.link-btn:disabled { color: var(--muted); }
+
+/* Mail listesi: kart yerine düz satırlar */
+.feed { background: var(--surface); border-top: 1px solid var(--line); }
+.row {
+    position: relative;
+    display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start;
+    padding: 12px 16px 12px 18px;
+    border-bottom: 1px solid var(--line);
+}
+.row::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+}
+.row.is-risk::before { background: var(--risk); }
+.row:hover { background: var(--bg); }
+.row.is-selected { background: color-mix(in srgb, var(--primary) 9%, var(--surface)); }
+.row-check { margin: 3px 0 0; cursor: pointer; }
+.row-body { min-width: 0; cursor: pointer; }
+.row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sender {
+    font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tag { font-size: 11px; font-weight: 600; color: var(--risk); flex-shrink: 0; }
+.subject { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.snippet {
+    font-size: 12px; color: var(--muted);
+    display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+}
+.reasons { margin-top: 4px; font-size: 11px; color: var(--risk); }
+
+.row-tools { display: flex; flex-direction: column; gap: 2px; }
+.mini {
+    border: 0; background: none; padding: 2px 6px; border-radius: 4px;
+    font-size: 11px; font-weight: 600; color: var(--muted);
+}
+.mini:hover { background: var(--line); color: var(--ink); }
+.mini.danger:hover { color: var(--risk); }
+
+.empty { padding: 40px 16px; text-align: center; color: var(--muted); background: var(--surface); }
+
+/* Seçim varsa alttan çıkan eylem çubuğu */
+.action-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 10px 16px;
+    background: var(--ink); color: var(--surface);
+}
+.action-buttons { display: flex; gap: 6px; }
+.action-bar .btn-ghost { color: var(--surface); border-color: color-mix(in srgb, var(--surface) 35%, transparent); }
+
+/* Bildirim */
+.toast {
+    position: fixed; top: 60px; left: 16px; right: 16px; z-index: 30;
+    padding: 10px 12px; border-radius: var(--r);
+    background: var(--ink); color: var(--surface); font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.toast.is-error { background: var(--danger-bg); color: var(--danger-ink); }
+
+/* Onay penceresi */
+.modal {
+    position: fixed; inset: 0; z-index: 40;
+    display: grid; place-items: center; padding: 16px;
+    background: rgba(15, 20, 28, 0.45);
+}
+.modal-box {
+    width: 100%; max-width: 320px; padding: 18px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+}
+.modal-box h2 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+.modal-box p { margin: 0 0 16px; color: var(--muted); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

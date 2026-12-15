@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailGuard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <img src="icon128.png" alt="" class="brand-logo">
+            <span>MailGuard</span>
+        </div>
+        <button id="scanBtn" class="btn btn-primary">Gelen kutusunu tara</button>
+    </header>
+
+    <section class="summary" aria-live="polite">
+        <div>
+            <h1 id="summaryTitle">Henüz taranmadı</h1>
+            <p id="summarySub">Gmail'i açın ve taramayı başlatın.</p>
+        </div>
+        <dl class="counts">
+            <div>
+                <dt>Güvenli</dt>
+                <dd id="safeCount">0</dd>
+            </div>
+            <div class="is-risk">
+                <dt>Riskli</dt>
+                <dd id="riskCount">0</dd>
+            </div>
+        </dl>
+    </section>
+
+    <div class="toolbar">
+        <div class="segmented" role="tablist" aria-label="Mail filtresi">
+            <button class="seg active" data-filter="all" role="tab" aria-selected="true">Tümü</button>
+            <button class="seg" data-filter="risk" role="tab" aria-selected="false">Riskli</button>
+            <button class="seg" data-filter="safe" role="tab" aria-selected="false">Güvenli</button>
+        </div>
+        <input id="searchInput" type="search" placeholder="Gönderen veya konu ara" aria-label="Mail ara">
+    </div>
+
+    <div class="select-row">
+        <label class="check-all">
+            <input type="checkbox" id="selectAll">
+            <span id="selectAllLabel">Görünen mailler</span>
+        </label>
+        <button id="selectRiskBtn" class="link-btn">Riskli olanları seç</button>
+    </div>
+
+    <main id="feed" class="feed"></main>
+
+    <div id="actionBar" class="action-bar" hidden>
+        <span id="selectedText">0 mail seçili</span>
+        <div class="action-buttons">
+            <button id="clearBtn" class="btn btn-ghost">Seçimi temizle</button>
+            <button id="deleteSelectedBtn" class="btn btn-danger">Toplu sil</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <div id="modal" class="modal" hidden>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <h2 id="modalTitle"></h2>
+            <p id="modalDesc"></p>
+            <div class="modal-actions">
+                <button id="modalCancel" class="btn btn-ghost">Vazgeç</button>
+                <button id="modalConfirm" class="btn btn-danger">Çöp kutusuna taşı</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="sidepanel.js"></script>
+</body>
+</html>
